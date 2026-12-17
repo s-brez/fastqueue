@@ -1,0 +1,24 @@
+[workspace]
+members = ["src/fastqueue"]
+resolver = "2"
+
+[profile.test]
+opt-level = 0
+debug = 1
+codegen-units = 256
+incremental = true
+lto = false
+
+[profile.fast-test]
+inherits = "test"
+opt-level = 0
+debug = 1
+codegen-units = 256
+incremental = true
+lto = false
+
+[profile.deployment]
+inherits = "release"
+debug = 0
+strip = "symbols"
+incremental = false
